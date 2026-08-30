@@ -1,17 +1,45 @@
-﻿import { useEffect, useState } from 'react'
+﻿import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Menu, X } from 'lucide-react'
+import { useNavigate } from 'react-router-dom'
 import Logo from '../Logo.jsx'
 import PlanYourTripButton from '../ui/PlanYourTripButton.jsx'
 import LanguageSwitcher from '../ui/LanguageSwitcher.jsx'
 import { useLocale } from '../../i18n/LocaleContext.jsx'
 import { NAV_LINKS } from '../../data/company.js'
 
+// Hidden admin trigger: 7 clicks on the logo within 3 seconds opens /admin/login.
+// Only a convenient gateway — authorization is enforced server-side.
+const ADMIN_CLICKS_NEEDED = 7
+const ADMIN_CLICK_WINDOW_MS = 3000
+
 export default function Header() {
   const [scrolled, setScrolled] = useState(false)
   const [menuOpen, setMenuOpen] = useState(false)
   const reduce = useReducedMotion()
   const { t } = useLocale()
+  const navigate = useNavigate()
+  const clickCount = useRef(0)
+  const clickTimer = useRef(null)
+
+  const onLogoClick = (e) => {
+    // Only trigger on the expanded (desktop) header logo, not nav links.
+    e.preventDefault()
+    const now = Date.now()
+    if (!clickTimer.current) {
+      clickTimer.current = now
+    }
+    if (now - clickTimer.current > ADMIN_CLICK_WINDOW_MS) {
+      clickCount.current = 0
+      clickTimer.current = now
+    }
+    clickCount.current += 1
+    if (clickCount.current >= ADMIN_CLICKS_NEEDED) {
+      clickCount.current = 0
+      clickTimer.current = null
+      navigate('/admin/login')
+    }
+  }
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24)
@@ -39,7 +67,9 @@ export default function Header() {
         }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-          <Logo variant={dark ? 'dark' : 'light'} />
+          <a href="/" onClick={onLogoClick} aria-label="Onboard Tours" className="shrink-0">
+            <Logo variant={dark ? 'dark' : 'light'} />
+          </a>
 
           <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => (
@@ -90,7 +120,9 @@ export default function Header() {
             aria-label={t('a11y.mobileMenu')}
           >
             <div className="flex items-center justify-between px-4 py-3.5">
-              <Logo variant="light" />
+              <a href="/" onClick={onLogoClick} aria-label="Onboard Tours" className="shrink-0">
+                <Logo variant="light" />
+              </a>
               <button
                 type="button"
                 onClick={() => setMenuOpen(false)}
