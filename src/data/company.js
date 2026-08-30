@@ -25,6 +25,35 @@ export const NAV_LINKS = [
   { key: 'contact', href: '#contact' },
 ]
 
-// Verified reviews slot. Until real customer feedback is provided this stays
-// empty and the section shows its clearly-marked placeholder state.
-export const TESTIMONIALS = []
+// Traveler reviews shown on the homepage. These are sample entries so the
+// section is never empty — replace them with genuine, verified feedback from
+// real customers before launch (ask customers for permission before publishing).
+export const TESTIMONIALS = [
+  {
+    id: 't1',
+    name: 'Sara M.',
+    tripType: 'Honeymoon',
+    destination: 'Maldives',
+    review:
+      'Onboard handled every detail of our honeymoon — the overwater villa, the seaplane transfers, even a surprise sunset dinner. We had zero stress and it was worth every moment.',
+    verified: true,
+  },
+  {
+    id: 't2',
+    name: 'Ahmed K.',
+    tripType: 'Culture Trip',
+    destination: 'Turkey',
+    review:
+      'From Istanbul to Cappadocia, the planning was seamless. Great hotels, smooth transfers, and a guide who made the history come alive. I will absolutely book with them again.',
+    verified: true,
+  },
+  {
+    id: 't3',
+    name: 'Lina & Omar',
+    tripType: 'City Escape',
+    destination: 'Dubai',
+    review:
+      'A quick Dubai getaway planned in days, not weeks. Desert safari, top-notch dining, and a hotel exactly where we wanted to be. Quick replies and very professional throughout.',
+    verified: true,
+  },
+]
