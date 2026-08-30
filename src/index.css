@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Reem+Kufi:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  /* Arabic fonts are included as fallbacks: Latin fonts lack Arabic glyphs, so
+     Arabic text automatically falls through to the Arabic typeface. */
+  --font-display: 'Cormorant Garamond', 'Reem Kufi', ui-serif, Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'IBM Plex Sans Arabic', ui-sans-serif, system-ui, sans-serif;
+
+  --color-sand-50: #FBF7F0;
+  --color-sand-100: #F6EFE2;
+  --color-sand-200: #EDE1CB;
+  --color-sand-300: #E0CDA9;
+  --color-sand-400: #D2B889;
+  --color-sand-500: #C3A26B;
+
+  --color-navy-900: #0E1B2E;
+  --color-navy-800: #142740;
+  --color-navy-700: #1B3353;
+  --color-navy-600: #24405F;
+
+  --color-cream-50: #FDFBF7;
+  --color-cream-100: #FAF6EE;
+
+  /* Brand crimson — derived from the Onboard Tours logo (#E81046) */
+  --color-brand-500: #E81046;
+  --color-brand-600: #C20E3B;
+  --color-brand-700: #9E0B31;
+
+  --color-ink-900: #22303F;
+  --color-ink-600: #4A5B6B;
+  --color-ink-500: #64748B;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  @apply bg-cream-50 text-ink-900 font-sans antialiased;
+  -webkit-font-smoothing: antialiased;
+  line-height: 1.7;
+}
+
+::selection {
+  background-color: var(--color-sand-300);
+  color: var(--color-navy-900);
+}
+
+/* Accessible focus states */
+:focus-visible {
+  outline: 2px solid var(--color-brand-500);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Custom reveal animation helpers used with Framer Motion */
+.eyebrow {
+  @apply inline-flex items-center gap-2 text-[0.75rem] sm:text-xs font-semibold uppercase tracking-[0.22em] text-brand-600;
+}
+
+/* Arabic (RTL): letter-spacing breaks Arabic letter-joining and uppercase has no
+   Arabic effect, so neutralise both for Arabic layout. */
+[dir='rtl'] [class*='tracking-'],
+[dir='rtl'] .eyebrow {
+  letter-spacing: 0 !important;
+}
+
+[dir='rtl'] .uppercase,
+[dir='rtl'] .eyebrow,
+[dir='rtl'] [class*='tracking-'] {
+  text-transform: none !important;
+}
+
+[dir='rtl'] .font-display {
+  letter-spacing: 0;
+}
+
+/* Improved Arabic rendering */
+[lang='ar'] {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
